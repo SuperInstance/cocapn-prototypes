@@ -5,14 +5,10 @@ installed by CI, so the repository root is put on `sys.path` explicitly.
 """
 
 import json
-import os
-import sys
 
 import pytest
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-
-import pps_backend  # noqa: E402
+import pps_backend
 
 
 @pytest.fixture()
