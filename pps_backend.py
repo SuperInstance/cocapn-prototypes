@@ -1,5 +1,5 @@
 from flask import Flask, request, jsonify
-from datetime import datetime
+from datetime import datetime, timezone
 import json
 import os
 
@@ -14,7 +14,7 @@ def submit_pps():
     data = request.json
     
     record = {
-        "timestamp": datetime.utcnow().isoformat(),
+        "timestamp": datetime.now(timezone.utc).isoformat(),
         "room": data.get("room", "unknown"),
         "agent": data.get("agent", "unknown"),
         "score": data.get("score"),
